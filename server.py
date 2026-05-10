@@ -1083,7 +1083,7 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
+    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8766
     print(f"Paper Library server: http://localhost:{port}")
     print(f"Data file: {DATA_FILE}")
     print(f"Backup dir: {BACKUP_DIR}")
