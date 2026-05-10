@@ -2697,16 +2697,14 @@ function renderIntroductionList(pool) {
     
     // Replace figure references with embedded images
     intro = intro.replace(/Figure\s+(\d+)(?::\s*([\s\S]*?))?(?=\n\s*\n|\n\s*[•\-\*\d]|\n\s*Figure|\n\s*Table|$)/gi, (match, num, caption) => {
-      const numPadded = String(num).padStart(3, '0');
-      const figFile = `${p.id}_fig-${numPadded}.png`;
+      const figFile = `${p.id}_fig${num}.png`;
       const imgHtml = `<img src="${figDir}${figFile}" class="intro-figure-img" alt="Figure ${num}" onerror="this.style.display='none'" loading="lazy">`;
       const cap = caption ? caption.trim().replace(/\s+/g, ' ').slice(0, 80) + (caption.trim().length > 80 ? '…' : '') : '';
       return `<div class="intro-figure-box"><div class="intro-figure-label">Figure ${num}${cap ? ': ' + cap : ''}</div>${imgHtml}</div>`;
     });
     // Also handle "Fig." abbreviation
     intro = intro.replace(/Fig\.\s+(\d+)(?::\s*([\s\S]*?))?(?=\n\s*\n|\n\s*[•\-\*\d]|\n\s*Fig|\n\s*Table|$)/gi, (match, num, caption) => {
-      const numPadded = String(num).padStart(3, '0');
-      const figFile = `${p.id}_fig-${numPadded}.png`;
+      const figFile = `${p.id}_fig${num}.png`;
       const imgHtml = `<img src="${figDir}${figFile}" class="intro-figure-img" alt="Fig. ${num}" onerror="this.style.display='none'" loading="lazy">`;
       const cap = caption ? caption.trim().replace(/\s+/g, ' ').slice(0, 80) + (caption.trim().length > 80 ? '…' : '') : '';
       return `<div class="intro-figure-box"><div class="intro-figure-label">Fig. ${num}${cap ? ': ' + cap : ''}</div>${imgHtml}</div>`;
