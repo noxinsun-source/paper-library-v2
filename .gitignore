@@ -1,20 +1,9 @@
-# Dependencies
-node_modules/
-
 # Generated files
-generate_html.js
-generate_html_safe.js
-index.html.bak
+.backup/
+.server.pid
+.server.pid.*
+__pycache__/
 
-# OS files
-.DS_Store
-Thumbs.db
-
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-
-# Logs
-*.log
+# Large files (PDFs and thumbnails - keep only figures for display)
+references/*.pdf
+references/thumbs/
